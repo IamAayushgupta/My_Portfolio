@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:portfolio_flutter/theme/app_colors.dart';
 import 'package:portfolio_flutter/theme/app_text.dart';
 import 'package:portfolio_flutter/widgets/common.dart';
@@ -9,9 +8,9 @@ import 'package:portfolio_flutter/widgets/experience.dart';
 import 'package:portfolio_flutter/widgets/footer.dart';
 import 'package:portfolio_flutter/widgets/hero_section.dart';
 import 'package:portfolio_flutter/widgets/project.dart';
+import 'package:portfolio_flutter/utils/download_resume.dart';
 import 'package:portfolio_flutter/widgets/service.dart';
 import 'package:portfolio_flutter/widgets/skill.dart';
-import 'package:universal_html/html.dart' as html;
 
 class PortfolioHomePage extends StatefulWidget {
   const PortfolioHomePage({super.key});
@@ -236,14 +235,4 @@ class _NavItem extends StatelessWidget {
   }
 }
 
-Future<void> _downloadResume() async {
-  final byteData = await rootBundle.load('assets/resume/resume.pdf');
-  final blob = html.Blob([byteData.buffer.asUint8List()]);
-  final url = html.Url.createObjectUrlFromBlob(blob);
-
-  html.AnchorElement(href: url)
-    ..setAttribute('download', 'Aayush_Gupta_Resume.pdf')
-    ..click();
-
-  html.Url.revokeObjectUrl(url);
-}
+Future<void> _downloadResume() => downloadResume();
