@@ -6,13 +6,11 @@ import 'package:portfolio_flutter/widgets/common.dart';
 class HeroSection extends StatelessWidget {
   final VoidCallback onProjectTap;
   final VoidCallback onContactTap;
-  final VoidCallback onResumeTap;
 
   const HeroSection({
     super.key,
     required this.onProjectTap,
     required this.onContactTap,
-    required this.onResumeTap,
   });
 
   @override
@@ -96,12 +94,6 @@ class HeroSection extends StatelessWidget {
               label: 'Get in Touch',
               outlined: true,
               onTap: onContactTap,
-            ),
-            PrimaryButton(
-              label: 'My resume',
-              outlined: true,
-              icon: Icons.download_rounded,
-              onTap: onResumeTap,
             ),
           ],
         ),

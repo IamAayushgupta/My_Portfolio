@@ -8,7 +8,6 @@ import 'package:portfolio_flutter/widgets/experience.dart';
 import 'package:portfolio_flutter/widgets/footer.dart';
 import 'package:portfolio_flutter/widgets/hero_section.dart';
 import 'package:portfolio_flutter/widgets/project.dart';
-import 'package:portfolio_flutter/utils/download_resume.dart';
 import 'package:portfolio_flutter/widgets/service.dart';
 import 'package:portfolio_flutter/widgets/skill.dart';
 
@@ -67,7 +66,6 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   key: _homeKey,
                   onProjectTap: () => _scrollToSection(_projectsKey),
                   onContactTap: () => _scrollToSection(_contactKey),
-                  onResumeTap: _downloadResume,
                 ),
                 const SkillsStrip(),
                 ServicesAboutSection(key: _aboutKey),
@@ -234,5 +232,3 @@ class _NavItem extends StatelessWidget {
     );
   }
 }
-
-Future<void> _downloadResume() => downloadResume();
