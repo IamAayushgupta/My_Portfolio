@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio_flutter/theme/app_colors.dart';
+import 'package:portfolio_flutter/theme/app_text.dart';
+import 'package:portfolio_flutter/widgets/common.dart';
 
 class SkillsStrip extends StatelessWidget {
-  const SkillsStrip({Key? key}) : super(key: key);
+  const SkillsStrip({super.key});
 
   static const skills = [
     'Dart',
@@ -9,38 +12,140 @@ class SkillsStrip extends StatelessWidget {
     'Firebase',
     'REST APIs',
     'Provider',
+    'GetX',
     'Git & GitHub',
     'CI/CD',
     'App Store Deployment',
+    'Supabase',
+    'SQLite',
+  ];
+
+  static const skillGroups = [
+    {
+      'title': 'Languages',
+      'items': ['Dart', 'Java', 'Python', 'SQL'],
+    },
+    {
+      'title': 'Engineering',
+      'items': [
+        'OOP',
+        'DSA',
+        'Design Patterns',
+        'MVVM',
+        'Clean Architecture',
+      ],
+    },
+    {
+      'title': 'Tools & Testing',
+      'items': [
+        'Git/GitHub',
+        'Unit Testing',
+        'Debugging',
+        'Android Studio',
+        'VS Code',
+        'Postman',
+        'Cursor IDE',
+      ],
+    },
+    {
+      'title': 'Performance',
+      'items': [
+        'UI Optimization',
+        'Memory Leak Debugging',
+        'Async Programming',
+      ],
+    },
   ];
 
   @override
   Widget build(BuildContext context) {
-    final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 800;
+    final isMobile = MediaQuery.of(context).size.width < 800;
+    final padding = pagePadding(context);
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 24 : 80,
-        vertical: 24,
-      ),
-      child: isMobile
-          ? SizedBox(
-        height: 44, // enough height for chip + padding
-        child: ListView.separated(
-          scrollDirection: Axis.horizontal,
-          itemCount: skills.length,
-          separatorBuilder: (_, __) => const SizedBox(width: 12),
-          itemBuilder: (context, index) {
-            return SkillChip(skills[index]);
-          },
-        ),
-      )
-          : Wrap(
-        alignment: WrapAlignment.center,
-        spacing: 16,
-        runSpacing: 16,
-        children: skills.map((skill) => SkillChip(skill)).toList(),
+      width: double.infinity,
+      color: AppColors.parchmentSand.withValues(alpha: 0.55),
+      padding: EdgeInsets.symmetric(horizontal: padding, vertical: isMobile ? 28 : 36),
+      child: Column(
+        children: [
+          isMobile
+              ? SizedBox(
+                  height: 44,
+                  child: ListView.separated(
+                    scrollDirection: Axis.horizontal,
+                    itemCount: skills.length,
+                    separatorBuilder: (_, __) => const SizedBox(width: 12),
+                    itemBuilder: (context, index) => SkillChip(skills[index]),
+                  ),
+                )
+              : Wrap(
+                  alignment: WrapAlignment.center,
+                  spacing: 12,
+                  runSpacing: 12,
+                  children: skills.map(SkillChip.new).toList(),
+                ),
+          const SizedBox(height: 28),
+          LayoutBuilder(
+            builder: (context, constraints) {
+              final columns = constraints.maxWidth < 700
+                  ? 1
+                  : constraints.maxWidth < 1100
+                      ? 2
+                      : 4;
+              final gap = 16.0;
+              final width = (constraints.maxWidth - gap * (columns - 1)) / columns;
+              return Wrap(
+                spacing: gap,
+                runSpacing: gap,
+                children: skillGroups
+                    .map(
+                      (group) => SizedBox(
+                        width: width,
+                        child: WarmCard(
+                          padding: const EdgeInsets.all(18),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                group['title'] as String,
+                                style: AppText.title(fontSize: 18),
+                              ),
+                              const SizedBox(height: 12),
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 8,
+                                children: (group['items'] as List<String>)
+                                    .map(
+                                      (item) => Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 10,
+                                          vertical: 6,
+                                        ),
+                                        decoration: BoxDecoration(
+                                          color: AppColors.parchmentSand,
+                                          borderRadius: BorderRadius.circular(999),
+                                        ),
+                                        child: Text(
+                                          item,
+                                          style: AppText.label(
+                                            fontSize: 12,
+                                            color: AppColors.charcoalTan,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                    .toList(),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    )
+                    .toList(),
+              );
+            },
+          ),
+        ],
       ),
     );
   }
@@ -49,26 +154,23 @@ class SkillsStrip extends StatelessWidget {
 class SkillChip extends StatelessWidget {
   final String skill;
 
-  const SkillChip(this.skill, {Key? key}) : super(key: key);
+  const SkillChip(this.skill, {super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 10),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E293B),
-        borderRadius: BorderRadius.circular(20),
-        border: Border.all(
-          color: const Color(0xFF334155),
-          width: 1,
-        ),
+        color: AppColors.ivory,
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: AppColors.linen),
       ),
       child: Text(
         skill,
-        style: const TextStyle(
-          color: Color(0xFF94A3B8),
-          fontSize: 14,
-          fontWeight: FontWeight.w500,
+        style: AppText.label(
+          fontSize: 13,
+          color: AppColors.charcoalTan,
+          fontWeight: FontWeight.w600,
         ),
       ),
     );

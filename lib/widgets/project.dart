@@ -1,107 +1,133 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:portfolio_flutter/theme/app_colors.dart';
+import 'package:portfolio_flutter/theme/app_text.dart';
+import 'package:portfolio_flutter/widgets/common.dart';
 
 class ProjectsSection extends StatelessWidget {
-  const ProjectsSection({Key? key}) : super(key: key);
+  const ProjectsSection({super.key});
 
   static const projects = [
     {
-      'title': 'Expense Tracker',
-      'tags': ['Flutter', 'State Management', 'Local Storage'],
+      'index': '01',
+      'code': 'MEDICARE',
+      'title': 'Medicare Application',
+      'tags': ['Flutter', 'GetX', 'Supabase', 'Postman'],
       'description':
-      'A cross-platform personal finance app built with Flutter. Allows users to add daily income and expenses, categorize transactions, and view spending analysis. Uses local storage with Provider for state updates, clean UI, and smooth interactions.',
+          'A secure pharmacy management app using MVVM and Supabase for real-time inventory synchronization. Includes role-based access control so pharmacy admins and suppliers stay isolated, with query and payload tuning for concurrent sessions.',
+      'period': 'June 2026 – Present',
+      'github': '',
+      'demo': '',
+      'image': 'assets/images/default_project.png',
+    },
+    {
+      'index': '02',
+      'code': 'EXPENSE',
+      'title': 'Smart Expense Tracker',
+      'tags': ['Flutter', 'Provider', 'fl_chart', 'SQLite'],
+      'description':
+          'A cross-platform personal finance tool with Provider for scalable state, fl_chart visualizations, and a local SQL cache for offline transactions. Users can track income and expenses, categorize spending, and review analysis with smooth chart animations.',
+      'period': 'Oct 2025 – Dec 2025',
       'github': 'https://github.com/IamAayushgupta/Expense_tracker.git',
       'demo': 'https://expense-tracker-bs2k.vercel.app/',
       'image': 'assets/images/expense_tracker.png',
     },
     {
+      'index': '03',
+      'code': 'LISTAPP',
+      'title': 'Listapp Application',
+      'tags': ['Flutter', 'Firebase', 'Pharmacy App'],
+      'description':
+          'A production-style medical B2B app for supplier discovery, medicine search, and order placement. Includes Firebase authentication, dynamic product listing, supplier pages, and real-time search. Built as a live client requirement during the ListApp internship.',
+      'period': 'May 2025 – Aug 2025',
+      'github':
+          'https://drive.google.com/file/d/1R28axvd_2152Vsh2E41jwY4u0OyE90r8/view?usp=sharing',
+      'demo':
+          'https://drive.google.com/file/d/1R28axvd_2152Vsh2E41jwY4u0OyE90r8/view?usp=sharing',
+      'image': 'assets/images/listapp.png',
+    },
+    {
+      'index': '04',
+      'code': 'FLIGHTS',
       'title': 'Flutter Flights',
       'tags': ['Flutter', 'REST API', 'Animations'],
       'description':
-      'A responsive flight search & booking UI with advanced animations and real-time REST API integration. Supports destination lookup, cards, filtering UI, and smooth transitions for an elevated user experience.',
+          'A responsive flight search and booking UI with advanced animations and real-time REST API integration. Supports destination lookup, cards, filtering, and smooth transitions.',
+      'period': '',
       'github': 'https://github.com/IamAayushgupta/flutter_flights.git',
       'demo': 'https://flutter-flights.vercel.app/',
       'image': 'assets/images/flights.png',
     },
     {
-      'title': 'Listapp Application',
-      'tags': ['Flutter', 'Firebase', 'Pharmacy App'],
-      'description':
-      'A production-style medical B2B app for supplier discovery, medicine search, and order placement. Includes Firebase authentication, dynamic product listing, supplier pages, client structured UI, and real-time search features. Developed as a live client requirement.',
-      'github': 'https://drive.google.com/file/d/1R28axvd_2152Vsh2E41jwY4u0OyE90r8/view?usp=sharing',
-      'demo': 'https://drive.google.com/file/d/1R28axvd_2152Vsh2E41jwY4u0OyE90r8/view?usp=sharing',
-      'image': 'assets/images/listapp.png',
-    },
-    {
+      'index': '05',
+      'code': 'MAUSAM',
       'title': 'Mausam App',
       'tags': ['Flutter', 'OpenWeatherMap API'],
       'description':
-      'A modern weather application with real-time forecasting, temperature, humidity, wind, and rainfall metrics. Fetches live data from OpenWeatherMap API and displays dynamic UI updates based on conditions. Includes animated weather visuals.',
+          'A modern weather application with real-time forecasting, temperature, humidity, wind, and rainfall metrics. Fetches live data from OpenWeatherMap and updates the UI with animated weather visuals.',
+      'period': '',
       'github': 'https://github.com/IamAayushgupta/flutter_project_mausam.git',
       'demo': 'https://github.com/IamAayushgupta/flutter_project_mausam.git',
-      //'image': 'assets/images/mausam.png', // add your asset image here
+      'image': 'assets/images/default_project.png',
     },
     {
+      'index': '06',
+      'code': 'CHATBOT',
       'title': 'AI Chatbot',
       'tags': ['Flutter', 'Gemini API'],
       'description':
-      'A conversational AI chatbot powered by Gemini integration, capable of contextual responses, intelligent text generation, and personalized query handling. Built with chat UI, message streaming, and real-time state management.',
+          'A conversational AI chatbot powered by Gemini, with contextual responses, chat UI, message streaming, and real-time state management.',
+      'period': '',
       'github': 'https://github.com/IamAayushgupta/flutter_project_Aichatbot.git',
       'demo': 'https://github.com/IamAayushgupta/flutter_project_Aichatbot.git',
       'image': 'assets/images/chatbot.jpeg',
     },
   ];
 
-
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
     final isMobile = screenWidth < 1000;
+    final padding = pagePadding(context);
 
     return Container(
+      width: double.infinity,
+      color: AppColors.parchmentSand.withValues(alpha: 0.4),
       padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 24 : 80,
-        vertical: isMobile ? 40 : 80,
+        horizontal: padding,
+        vertical: isMobile ? 48 : 80,
       ),
       child: Column(
         children: [
-          const Text(
-            'Projects',
-            style: TextStyle(
-              fontSize: 42,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
+          const SectionHeader(
+            eyebrow: 'Selected Works',
+            title: 'Projects with real product constraints',
+            subtitle:
+                'A mix of production pharmacy systems, finance tools, and Flutter experiments that sharpened architecture, APIs, and UI craft.',
           ),
-          const SizedBox(height: 8),
-          Container(
-            width: 60,
-            height: 4,
-            decoration: BoxDecoration(
-              color: const Color(0xFFFF6B5A),
-              borderRadius: BorderRadius.circular(2),
-            ),
-          ),
-          const SizedBox(height: 60),
+          SizedBox(height: isMobile ? 32 : 52),
           isMobile
               ? Column(
-            children: projects
-                .map((project) => Padding(
-              padding: const EdgeInsets.only(bottom: 32),
-              child: ProjectCard(project: project),
-            ))
-                .toList(),
-          )
+                  children: projects
+                      .map(
+                        (project) => Padding(
+                          padding: const EdgeInsets.only(bottom: 24),
+                          child: ProjectCard(project: project),
+                        ),
+                      )
+                      .toList(),
+                )
               : Wrap(
-            spacing: 32,
-            runSpacing: 32,
-            children: projects
-                .map((project) => SizedBox(
-              width: (screenWidth - 160 - 32) / 2,
-              child: ProjectCard(project: project),
-            ))
-                .toList(),
-          ),
+                  spacing: 24,
+                  runSpacing: 24,
+                  children: projects
+                      .map(
+                        (project) => SizedBox(
+                          width: (screenWidth - padding * 2 - 24) / 2,
+                          child: ProjectCard(project: project),
+                        ),
+                      )
+                      .toList(),
+                ),
         ],
       ),
     );
@@ -111,7 +137,7 @@ class ProjectsSection extends StatelessWidget {
 class ProjectCard extends StatefulWidget {
   final Map<String, dynamic> project;
 
-  const ProjectCard({Key? key, required this.project}) : super(key: key);
+  const ProjectCard({super.key, required this.project});
 
   @override
   State<ProjectCard> createState() => _ProjectCardState();
@@ -122,153 +148,120 @@ class _ProjectCardState extends State<ProjectCard> {
 
   @override
   Widget build(BuildContext context) {
+    final github = (widget.project['github'] as String?) ?? '';
+    final demo = (widget.project['demo'] as String?) ?? '';
+    final period = (widget.project['period'] as String?) ?? '';
+
     return MouseRegion(
       onEnter: (_) => setState(() => _isHovered = true),
       onExit: (_) => setState(() => _isHovered = false),
       child: AnimatedContainer(
         duration: const Duration(milliseconds: 200),
-        transform: Matrix4.translationValues(0, _isHovered ? -8 : 0, 0),
+        transform: Matrix4.translationValues(0, _isHovered ? -6 : 0, 0),
         decoration: BoxDecoration(
-          color: const Color(0xFF1E293B),
-          borderRadius: BorderRadius.circular(16),
+          color: AppColors.ivory,
+          borderRadius: BorderRadius.circular(22),
           border: Border.all(
-            color: _isHovered
-                ? const Color(0xFFFF6B5A)
-                : const Color(0xFF334155),
-            width: 1,
+            color: _isHovered ? AppColors.terracotta : AppColors.linen,
           ),
-          boxShadow: _isHovered
-              ? [
+          boxShadow: [
             BoxShadow(
-              color: const Color(0xFFFF6B5A).withOpacity(0.2),
-              blurRadius: 20,
-              offset: const Offset(0, 10),
+              color: AppColors.espresso.withValues(alpha: _isHovered ? 0.08 : 0.04),
+              blurRadius: _isHovered ? 28 : 18,
+              offset: const Offset(0, 12),
             ),
-          ]
-              : [],
+          ],
         ),
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(22),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Project Image Placeholder
-              Container(
-                height: 180,
-                decoration: BoxDecoration(
-                  color: const Color(0xFF0F172A),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: const Color(0xFF334155),
-                    width: 1,
-                  ),
-                ),
-                child: Center(
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(12),
-                    child: Image.asset(
-                      widget.project['image'] ?? 'assets/images/default_project.png',
-                      fit: BoxFit.cover,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 20),
               Text(
-                widget.project['title'],
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
+                '${widget.project['index']} / ${widget.project['code']}',
+                style: AppText.label(
+                  fontSize: 12,
+                  color: AppColors.terracotta,
+                  fontWeight: FontWeight.w800,
+                  letterSpacing: 1.6,
                 ),
               ),
+              const SizedBox(height: 14),
+              ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: Container(
+                  height: 180,
+                  width: double.infinity,
+                  color: AppColors.parchmentSand,
+                  child: Image.asset(
+                    widget.project['image'] ?? 'assets/images/default_project.png',
+                    fit: BoxFit.cover,
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              Text(
+                widget.project['title'] as String,
+                style: AppText.headline(fontSize: 26),
+              ),
+              if (period.isNotEmpty) ...[
+                const SizedBox(height: 6),
+                Text(period, style: AppText.label(color: AppColors.marigold)),
+              ],
               const SizedBox(height: 12),
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
                 children: (widget.project['tags'] as List<String>)
-                    .map((tag) => Container(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 12,
-                    vertical: 6,
-                  ),
-                  decoration: BoxDecoration(
-                    color: const Color(0xFF0F172A),
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    tag,
-                    style: const TextStyle(
-                      fontSize: 12,
-                      color: Color(0xFF94A3B8),
-                    ),
-                  ),
-                ))
+                    .map(
+                      (tag) => Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                        decoration: BoxDecoration(
+                          color: AppColors.parchmentSand,
+                          borderRadius: BorderRadius.circular(999),
+                        ),
+                        child: Text(
+                          tag,
+                          style: AppText.label(fontSize: 12, color: AppColors.clayGray),
+                        ),
+                      ),
+                    )
                     .toList(),
               ),
-              const SizedBox(height: 16),
+              const SizedBox(height: 14),
               Text(
-                widget.project['description'],
-                style: const TextStyle(
-                  fontSize: 15,
-                  color: Color(0xFF94A3B8),
-                  height: 1.6,
+                widget.project['description'] as String,
+                style: AppText.body(fontSize: 15),
+              ),
+              if (github.isNotEmpty || demo.isNotEmpty) ...[
+                const SizedBox(height: 20),
+                Row(
+                  children: [
+                    if (github.isNotEmpty)
+                      Expanded(
+                        child: PrimaryButton(
+                          label: 'View GitHub',
+                          icon: Icons.code,
+                          onTap: () => launchPortfolioUrl(github),
+                        ),
+                      ),
+                    if (github.isNotEmpty && demo.isNotEmpty) const SizedBox(width: 12),
+                    if (demo.isNotEmpty)
+                      Expanded(
+                        child: PrimaryButton(
+                          label: 'View project',
+                          outlined: true,
+                          icon: Icons.open_in_new,
+                          onTap: () => launchPortfolioUrl(demo),
+                        ),
+                      ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 24),
-              Row(
-                children: [
-                  Expanded(
-                    child: ElevatedButton.icon(
-                      onPressed: () {
-                        // Open GitHub link
-                        // Add URL launcher functionality
-                        _launchURL(widget.project['github']);
-                      },
-                      icon: const Icon(Icons.code, size: 18),
-                      label: const Text('View GitHub'),
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: const Color(0xFFFF6B5A),
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        elevation: 0,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: OutlinedButton.icon(
-                      onPressed: () {
-                        // Open project demo link
-                        _launchURL(widget.project['demo']);
-                      },
-                      icon: const Icon(Icons.open_in_new, size: 18),
-                      label: const Text('View project'),
-                      style: OutlinedButton.styleFrom(
-                        foregroundColor: Colors.white,
-                        padding: const EdgeInsets.symmetric(vertical: 12),
-                        side: const BorderSide(color: Colors.white, width: 1),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              ],
             ],
           ),
         ),
       ),
     );
-  }
-}
-Future<void> _launchURL(String url) async {
-  final Uri uri = Uri.parse(url);
-  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-    throw Exception('Could not launch $url');
   }
 }

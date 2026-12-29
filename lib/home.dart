@@ -1,6 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:portfolio_flutter/theme/app_colors.dart';
+import 'package:portfolio_flutter/theme/app_text.dart';
+import 'package:portfolio_flutter/widgets/common.dart';
 import 'package:portfolio_flutter/widgets/contact.dart';
+import 'package:portfolio_flutter/widgets/education.dart';
+import 'package:portfolio_flutter/widgets/experience.dart';
 import 'package:portfolio_flutter/widgets/footer.dart';
 import 'package:portfolio_flutter/widgets/hero_section.dart';
 import 'package:portfolio_flutter/widgets/project.dart';
@@ -9,7 +14,7 @@ import 'package:portfolio_flutter/widgets/skill.dart';
 import 'package:universal_html/html.dart' as html;
 
 class PortfolioHomePage extends StatefulWidget {
-  const PortfolioHomePage({Key? key}) : super(key: key);
+  const PortfolioHomePage({super.key});
 
   @override
   State<PortfolioHomePage> createState() => _PortfolioHomePageState();
@@ -19,25 +24,27 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   final ScrollController _scrollController = ScrollController();
   final GlobalKey _homeKey = GlobalKey();
   final GlobalKey _aboutKey = GlobalKey();
+  final GlobalKey _experienceKey = GlobalKey();
+  final GlobalKey _educationKey = GlobalKey();
   final GlobalKey _projectsKey = GlobalKey();
   final GlobalKey _contactKey = GlobalKey();
 
-  // Theme colors
-  static const Color primaryBg = Color(0xFF0F172A);
-  static const Color secondaryBg = Color(0xFF1E293B);
-  static const Color accentColor = Color(0xFFFF6B5A);
-  static const Color textPrimary = Colors.white;
-  static const Color textSecondary = Color(0xFF94A3B8);
-
   void _scrollToSection(GlobalKey key) {
-    final context = key.currentContext;
-    if (context != null) {
-      Scrollable.ensureVisible(
-        context,
-        duration: const Duration(milliseconds: 800),
-        curve: Curves.easeInOut,
-      );
-    }
+    final targetContext = key.currentContext;
+    if (targetContext == null) return;
+
+    final box = targetContext.findRenderObject() as RenderBox?;
+    if (box == null) return;
+
+    const navOffset = 96.0;
+    final targetOffset =
+        box.localToGlobal(Offset.zero).dy + _scrollController.offset - navOffset;
+
+    _scrollController.animateTo(
+      targetOffset.clamp(0.0, _scrollController.position.maxScrollExtent),
+      duration: const Duration(milliseconds: 800),
+      curve: Curves.easeInOut,
+    );
   }
 
   @override
@@ -49,31 +56,31 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: primaryBg,
+      backgroundColor: AppColors.canvas,
       body: Stack(
         children: [
-          // Main scrollable content
           SingleChildScrollView(
             controller: _scrollController,
             child: Column(
               children: [
-                const SizedBox(height: 80), // Space for fixed navbar
+                const SizedBox(height: 84),
                 HeroSection(
                   key: _homeKey,
-                  onProjectTap: () => _scrollToSection(_contactKey),
+                  onProjectTap: () => _scrollToSection(_projectsKey),
+                  onContactTap: () => _scrollToSection(_contactKey),
                   onResumeTap: _downloadResume,
                 ),
-
                 const SkillsStrip(),
                 ServicesAboutSection(key: _aboutKey),
+                ExperienceSection(key: _experienceKey),
+                EducationSection(key: _educationKey),
                 ProjectsSection(key: _projectsKey),
                 ContactSection(key: _contactKey),
                 const FooterSection(),
               ],
             ),
           ),
-          // Fixed Navigation Bar
-          NavigationBar(
+          PortfolioNavBar(
             onNavigate: (section) {
               switch (section) {
                 case 'home':
@@ -81,6 +88,12 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
                   break;
                 case 'about':
                   _scrollToSection(_aboutKey);
+                  break;
+                case 'experience':
+                  _scrollToSection(_experienceKey);
+                  break;
+                case 'education':
+                  _scrollToSection(_educationKey);
                   break;
                 case 'projects':
                   _scrollToSection(_projectsKey);
@@ -97,102 +110,138 @@ class _PortfolioHomePageState extends State<PortfolioHomePage> {
   }
 }
 
-
-class NavigationBar extends StatefulWidget {
+class PortfolioNavBar extends StatefulWidget {
   final Function(String) onNavigate;
 
-  const NavigationBar({Key? key, required this.onNavigate}) : super(key: key);
+  const PortfolioNavBar({super.key, required this.onNavigate});
 
   @override
-  State<NavigationBar> createState() => _NavigationBarState();
+  State<PortfolioNavBar> createState() => _PortfolioNavBarState();
 }
 
-class _NavigationBarState extends State<NavigationBar> {
+class _PortfolioNavBarState extends State<PortfolioNavBar> {
   bool _isMenuOpen = false;
+
+  static const _items = [
+    ('Home', 'home'),
+    ('About', 'about'),
+    ('Experience', 'experience'),
+    ('Education', 'education'),
+    ('Projects', 'projects'),
+    ('Contact', 'contact'),
+  ];
+
+  void _handleNavigate(String section) {
+    setState(() => _isMenuOpen = false);
+    widget.onNavigate(section);
+  }
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 600;
+    final isMobile = screenWidth < 1100;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: const Color(0xFF0F172A).withOpacity(0.95),
-        border: const Border(
-          bottom: BorderSide(color: Color(0xFF1E293B), width: 1),
-        ),
-      ),
-      child: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              // Logo
-              const Text(
-                'Aayush Gupta',
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.white,
-                ),
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Container(
+          decoration: BoxDecoration(
+            color: AppColors.overlay,
+            border: const Border(
+              bottom: BorderSide(color: AppColors.linen, width: 1),
+            ),
+          ),
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              child: Row(
+                children: [
+                  GestureDetector(
+                    onTap: () => _handleNavigate('home'),
+                    child: Text(
+                      'Aayush Gupta',
+                      style: AppText.title(fontSize: 20, color: AppColors.espresso),
+                    ),
+                  ),
+                  const Spacer(),
+                  if (!isMobile) ...[
+                    for (final item in _items) ...[
+                      _NavItem(item.$1, () => _handleNavigate(item.$2)),
+                      const SizedBox(width: 22),
+                    ],
+                    PrimaryButton(
+                      label: 'Get in Touch',
+                      onTap: () => _handleNavigate('contact'),
+                    ),
+                  ] else
+                    IconButton(
+                      icon: Icon(_isMenuOpen ? Icons.close : Icons.menu),
+                      color: AppColors.espresso,
+                      onPressed: () {
+                        setState(() => _isMenuOpen = !_isMenuOpen);
+                      },
+                    ),
+                ],
               ),
-              // Desktop Menu
-              if (!isMobile)
-                Row(
-                  children: [
-                    _NavItem('Home', () => widget.onNavigate('home')),
-                    const SizedBox(width: 32),
-                    _NavItem('About', () => widget.onNavigate('about')),
-                    const SizedBox(width: 32),
-                    _NavItem('Projects', () => widget.onNavigate('projects')),
-                    const SizedBox(width: 32),
-                    _NavItem('Contact', () => widget.onNavigate('contact')),
-                  ],
-                )
-              else
-              // Mobile Menu Button
-                IconButton(
-                  icon: Icon(_isMenuOpen ? Icons.close : Icons.menu),
-                  color: Colors.white,
-                  onPressed: () {
-                    setState(() {
-                      _isMenuOpen = !_isMenuOpen;
-                    });
-                  },
-                ),
-            ],
+            ),
           ),
         ),
-      ),
+        if (isMobile && _isMenuOpen)
+          Container(
+            width: double.infinity,
+            color: AppColors.ivory,
+            padding: const EdgeInsets.fromLTRB(24, 8, 24, 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final item in _items)
+                  Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: _NavItem(item.$1, () => _handleNavigate(item.$2)),
+                  ),
+                const SizedBox(height: 8),
+                PrimaryButton(
+                  label: 'Get in Touch',
+                  onTap: () => _handleNavigate('contact'),
+                ),
+              ],
+            ),
+          ),
+      ],
     );
   }
+}
 
-  Widget _NavItem(String title, VoidCallback onTap) {
+class _NavItem extends StatelessWidget {
+  final String title;
+  final VoidCallback onTap;
+
+  const _NavItem(this.title, this.onTap);
+
+  @override
+  Widget build(BuildContext context) {
     return InkWell(
       onTap: onTap,
       child: Text(
         title,
-        style: const TextStyle(
-          color: Colors.white,
-          fontSize: 16,
-          fontWeight: FontWeight.w500,
+        style: AppText.body(
+          fontSize: 15,
+          color: AppColors.charcoalTan,
+          fontWeight: FontWeight.w600,
+          height: 1.2,
         ),
       ),
     );
   }
 }
 
-
 Future<void> _downloadResume() async {
-  // Make sure this path matches your asset location
-  final byteData =
-  await rootBundle.load('assets/resume/resume.pdf');
-
+  final byteData = await rootBundle.load('assets/resume/resume.pdf');
   final blob = html.Blob([byteData.buffer.asUint8List()]);
   final url = html.Url.createObjectUrlFromBlob(blob);
 
-  final anchor = html.AnchorElement(href: url)
+  html.AnchorElement(href: url)
     ..setAttribute('download', 'Aayush_Gupta_Resume.pdf')
     ..click();
 

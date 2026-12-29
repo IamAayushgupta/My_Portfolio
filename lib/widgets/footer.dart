@@ -1,36 +1,33 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
+import 'package:portfolio_flutter/theme/app_colors.dart';
+import 'package:portfolio_flutter/theme/app_text.dart';
+import 'package:portfolio_flutter/widgets/common.dart';
 
 class FooterSection extends StatelessWidget {
-  const FooterSection({Key? key}) : super(key: key);
+  const FooterSection({super.key});
 
   @override
   Widget build(BuildContext context) {
     return Container(
+      width: double.infinity,
       padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 40),
       decoration: const BoxDecoration(
+        color: AppColors.parchmentSand,
         border: Border(
-          top: BorderSide(color: Color(0xFF1E293B), width: 1),
+          top: BorderSide(color: AppColors.linen, width: 1),
         ),
       ),
       child: Column(
         children: [
-          const Text(
+          Text(
             'Aayush Gupta',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
+            style: AppText.calligraphy(fontSize: 40),
           ),
-          const SizedBox(height: 16),
-          const Text(
-            'Designed with love, all rights reserved for Aayush Gupta.',
+          const SizedBox(height: 8),
+          Text(
+            'Flutter Developer · Designed with care, all rights reserved.',
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontSize: 14,
-              color: Color(0xFF94A3B8),
-            ),
+            style: AppText.body(fontSize: 14, color: AppColors.clayGray),
           ),
           const SizedBox(height: 24),
           Row(
@@ -38,29 +35,19 @@ class FooterSection extends StatelessWidget {
             children: [
               _SocialIcon(
                 icon: Icons.code,
-                onTap: () {
-                  // REPLACE WITH YOUR GITHUB LINK
-                  // Launch URL: https://github.com/yourusername
-                  _launchURL('https://github.com/IamAayushgupta');
-                },
+                onTap: () => launchPortfolioUrl('https://github.com/IamAayushgupta'),
               ),
-              const SizedBox(width: 20),
+              const SizedBox(width: 16),
               _SocialIcon(
-                icon: Icons.work,
-                onTap: () {
-                  // REPLACE WITH YOUR LINKEDIN LINK
-                  // Launch URL: https://linkedin.com/in/yourusername
-                  _launchURL('https://www.linkedin.com/in/aayush-gupta-113277276/');
-                },
+                icon: Icons.work_outline,
+                onTap: () => launchPortfolioUrl(
+                  'https://www.linkedin.com/in/aayush-gupta-113277276/',
+                ),
               ),
-              const SizedBox(width: 20),
+              const SizedBox(width: 16),
               _SocialIcon(
-                icon: Icons.email,
-                onTap: () {
-                  // REPLACE WITH YOUR EMAIL
-                  // Launch URL: mailto:your.email@example.com
-                  _launchURL('mailto:aayush00768@gmail.com');
-                },
+                icon: Icons.email_outlined,
+                onTap: () => launchPortfolioUrl('mailto:aayush00768@gmail.com'),
               ),
             ],
           ),
@@ -94,32 +81,19 @@ class _SocialIconState extends State<_SocialIcon> {
           duration: const Duration(milliseconds: 200),
           padding: const EdgeInsets.all(12),
           decoration: BoxDecoration(
-            color: _isHovered
-                ? const Color(0xFFFF6B5A)
-                : const Color(0xFF1E293B),
-            borderRadius: BorderRadius.circular(8),
+            color: _isHovered ? AppColors.terracotta : AppColors.ivory,
+            borderRadius: BorderRadius.circular(12),
             border: Border.all(
-              color: _isHovered
-                  ? const Color(0xFFFF6B5A)
-                  : const Color(0xFF334155),
-              width: 1,
+              color: _isHovered ? AppColors.terracotta : AppColors.linen,
             ),
           ),
           child: Icon(
             widget.icon,
-            color: Colors.white,
+            color: _isHovered ? AppColors.white : AppColors.espresso,
             size: 20,
           ),
         ),
       ),
     );
-  }
-}
-
-
-Future<void> _launchURL(String url) async {
-  final Uri uri = Uri.parse(url);
-  if (!await launchUrl(uri, mode: LaunchMode.externalApplication)) {
-    throw Exception('Could not launch $url');
   }
 }

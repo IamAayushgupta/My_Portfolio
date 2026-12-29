@@ -1,183 +1,210 @@
 import 'package:flutter/material.dart';
+import 'package:portfolio_flutter/theme/app_colors.dart';
+import 'package:portfolio_flutter/theme/app_text.dart';
+import 'package:portfolio_flutter/widgets/common.dart';
 
 class HeroSection extends StatelessWidget {
   final VoidCallback onProjectTap;
+  final VoidCallback onContactTap;
   final VoidCallback onResumeTap;
 
   const HeroSection({
-    Key? key,
+    super.key,
     required this.onProjectTap,
+    required this.onContactTap,
     required this.onResumeTap,
-  }) : super(key: key);
+  });
 
   @override
   Widget build(BuildContext context) {
     final screenWidth = MediaQuery.of(context).size.width;
-    final isMobile = screenWidth < 600;
+    final isMobile = screenWidth < 980;
+    final padding = pagePadding(context);
 
     return Container(
-      padding: EdgeInsets.symmetric(
-        horizontal: isMobile ? 24 : 80,
-        vertical: isMobile ? 40 : 80,
-      ),
+      width: double.infinity,
+      padding: EdgeInsets.fromLTRB(padding, isMobile ? 36 : 56, padding, isMobile ? 40 : 72),
       child: isMobile
           ? Column(
-        children: [
-          _buildProfileImage(),
-          const SizedBox(height: 40),
-          _buildHeroText(isMobile),
-        ],
-      )
+              children: [
+                _buildHeroText(context, isMobile: true),
+                const SizedBox(height: 36),
+                _buildVisualColumn(isMobile: true),
+              ],
+            )
           : Row(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: [
-          Expanded(child: _buildHeroText(isMobile)),
-          const SizedBox(width: 80),
-          _buildProfileImage(),
-        ],
-      ),
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                Expanded(flex: 6, child: _buildHeroText(context, isMobile: false)),
+                const SizedBox(width: 48),
+                Expanded(flex: 5, child: _buildVisualColumn(isMobile: false)),
+              ],
+            ),
     );
   }
 
-  Widget _buildHeroText(bool isMobile) {
+  Widget _buildHeroText(BuildContext context, {required bool isMobile}) {
     return Column(
       crossAxisAlignment:
-      isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
+          isMobile ? CrossAxisAlignment.center : CrossAxisAlignment.start,
       children: [
+        const LiveStatusPill(),
+        const SizedBox(height: 22),
         Text(
-          'Hello.',
-          style: TextStyle(
-            fontSize: isMobile ? 48 : 72,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            height: 1.2,
+          'Hello, I\'m',
+          style: AppText.body(
+            fontSize: isMobile ? 16 : 18,
+            color: AppColors.clayGray,
+            fontWeight: FontWeight.w500,
           ),
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: 4),
         Text(
-          "I'm Aayush",
-          style: TextStyle(
-            fontSize: isMobile ? 40 : 56,
-            fontWeight: FontWeight.w600,
-            color: Colors.white,
-            height: 1.2,
-          ),
+          'Aayush Gupta',
+          textAlign: isMobile ? TextAlign.center : TextAlign.left,
+          style: AppText.calligraphy(fontSize: isMobile ? 52 : 78),
         ),
         const SizedBox(height: 8),
         Text(
           'Flutter Developer',
-          style: TextStyle(
-            fontSize: isMobile ? 36 : 48,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
-            height: 1.2,
-          ),
+          textAlign: isMobile ? TextAlign.center : TextAlign.left,
+          style: AppText.headline(fontSize: isMobile ? 32 : 46),
         ),
         const SizedBox(height: 16),
-        Text(
-          'I design and build fast, scalable mobile apps using Flutter.',
-          style: TextStyle(
-            fontSize: isMobile ? 16 : 18,
-            color: const Color(0xFF94A3B8),
-            height: 1.6,
+        ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 560),
+          child: Text(
+            'I design and ship production Flutter apps with clean architecture, '
+            'reliable APIs, and interfaces that feel fast. Currently building '
+            'cross-platform products at Idea Usher, with 3 apps live on the Play Store.',
+            textAlign: isMobile ? TextAlign.center : TextAlign.left,
+            style: AppText.body(fontSize: isMobile ? 15 : 17),
           ),
-          textAlign: isMobile ? TextAlign.center : TextAlign.left,
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 28),
         Wrap(
-          spacing: 16,
-          runSpacing: 16,
-          alignment:
-          isMobile ? WrapAlignment.center : WrapAlignment.start,
+          spacing: 12,
+          runSpacing: 12,
+          alignment: isMobile ? WrapAlignment.center : WrapAlignment.start,
           children: [
-            _ActionButton(
-              'Got a project?',
-              const Color(0xFFFF6B5A),
-              Colors.white,
+            PrimaryButton(
+              label: 'Explore Selected Works',
+              icon: Icons.arrow_outward_rounded,
               onTap: onProjectTap,
             ),
-            _ActionButton(
-              'My resume',
-              Colors.transparent,
-              Colors.white,
-              borderColor: Colors.white,
+            PrimaryButton(
+              label: 'Get in Touch',
+              outlined: true,
+              onTap: onContactTap,
+            ),
+            PrimaryButton(
+              label: 'My resume',
+              outlined: true,
+              icon: Icons.download_rounded,
               onTap: onResumeTap,
             ),
-
           ],
         ),
       ],
     );
   }
 
-  Widget _buildProfileImage() {
+  Widget _buildVisualColumn({required bool isMobile}) {
+    return Column(
+      children: [
+        _buildProfileImage(isMobile: isMobile),
+        const SizedBox(height: 20),
+        const DeveloperTerminalCard(),
+      ],
+    );
+  }
+
+  Widget _buildProfileImage({required bool isMobile}) {
+    final size = isMobile ? 220.0 : 260.0;
     return Container(
-        width: 350,
-        height: 350,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          border: Border.all(
-            color: const Color(0xFFFF6B5A),
-            width: 4,
+      width: size,
+      height: size,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        border: Border.all(color: AppColors.linen, width: 6),
+        boxShadow: [
+          BoxShadow(
+            color: AppColors.terracotta.withValues(alpha: 0.16),
+            blurRadius: 36,
+            offset: const Offset(0, 16),
           ),
-          boxShadow: [
-            BoxShadow(
-              color: const Color(0xFFFF6B5A).withOpacity(0.3),
-              blurRadius: 40,
-              spreadRadius: 10,
-            ),
-          ],
-        ),
-        child: ClipOval(
+        ],
+      ),
+      child: ClipOval(
           child: Image.asset(
-            'assets/images/profile.jpg',
-            fit: BoxFit.contain,
-            width: 350,
-            height: 350,
+            'assets/images/profile_photo.jpg',
+            fit: BoxFit.cover,
+            alignment: const Alignment(0, -0.28),
+            width: size,
+            height: size,
           ),
-        )
+      ),
     );
   }
 }
 
-class _ActionButton extends StatelessWidget {
-  final String text;
-  final Color bgColor;
-  final Color textColor;
-  final Color? borderColor;
-  final VoidCallback? onTap;
-
-  const _ActionButton(
-      this.text,
-      this.bgColor,
-      this.textColor, {
-        this.borderColor,
-        this.onTap,
-      });
+class DeveloperTerminalCard extends StatelessWidget {
+  const DeveloperTerminalCard({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return ElevatedButton(
-      onPressed: onTap,
-      style: ElevatedButton.styleFrom(
-        backgroundColor: bgColor,
-        padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(8),
-          side: borderColor != null
-              ? BorderSide(color: borderColor!, width: 2)
-              : BorderSide.none,
-        ),
-        elevation: 0,
+    return WarmCard(
+      color: AppColors.parchmentSand,
+      padding: const EdgeInsets.fromLTRB(18, 14, 18, 18),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            children: [
+              _dot(AppColors.coral),
+              const SizedBox(width: 6),
+              _dot(AppColors.marigold),
+              const SizedBox(width: 6),
+              _dot(AppColors.olive),
+              const SizedBox(width: 12),
+              Text(
+                'aayush-cli.sh',
+                style: AppText.mono(
+                  fontSize: 12,
+                  color: AppColors.marigold,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 14),
+          _line('\$ whoami', 'aayush gupta'),
+          _line('\$ role', 'flutter developer @ idea usher'),
+          _line('\$ stack', 'dart · flutter · firebase · rest apis'),
+          _line('\$ focus', 'clean architecture · mvvm · performance'),
+          _line('\$ status', '3 production apps live on play store', last: true),
+        ],
       ),
-      child: Text(
-        text,
-        style: TextStyle(
-          color: textColor,
-          fontSize: 16,
-          fontWeight: FontWeight.w600,
-        ),
+    );
+  }
+
+  Widget _dot(Color color) {
+    return Container(
+      width: 9,
+      height: 9,
+      decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+    );
+  }
+
+  Widget _line(String command, String output, {bool last = false}) {
+    return Padding(
+      padding: EdgeInsets.only(bottom: last ? 0 : 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(command, style: AppText.mono(color: AppColors.terracotta, fontSize: 12)),
+          Text(output, style: AppText.mono(color: AppColors.charcoalTan, fontSize: 12)),
+        ],
       ),
     );
   }
